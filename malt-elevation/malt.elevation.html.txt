@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malt Élévation - Bespoke Lifestyle Curation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
+            color: #f5f5f5;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(147, 112, 219, 0.2);
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+
+        h1 {
+            font-size: 4em;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #9370db 0%, #ff8c42 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+
+        .tagline {
+            font-size: 1.3em;
+            color: #d4a574;
+            letter-spacing: 3px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+
+        .hero-text {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1.4em;
+            line-height: 2;
+            color: #e8e8e8;
+        }
+
+
+        .section {
+            padding: 80px 0;
+        }
+
+
+        .section-title {
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #9370db;
+            letter-spacing: 4px;
+            font-weight: 300;
+        }
+
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+
+        .service-card {
+            background: linear-gradient(145deg, rgba(147, 112, 219, 0.1), rgba(255, 140, 66, 0.05));
+            padding: 40px;
+            border-radius: 2px;
+            border: 1px solid rgba(147, 112, 219, 0.3);
+            transition: all 0.4s ease;
+        }
+
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff8c42;
+            box-shadow: 0 20px 40px rgba(147, 112, 219, 0.2);
+        }
+
+
+        .service-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+
+        .service-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #d4a574;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+
+        .service-card p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #c8c8c8;
+        }
+
+
+        .tiers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+
+        .tier {
+            background: rgba(20, 10, 30, 0.6);
+            padding: 50px 40px;
+            border-radius: 2px;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .tier::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #9370db, #ff8c42);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+
+        .tier:hover::before {
+            opacity: 1;
+        }
+
+
+        .tier:hover {
+            transform: translateY(-10px);
+            border-color: rgba(147, 112, 219, 0.5);
+            box-shadow: 0 25px 50px rgba(147, 112, 219, 0.3);
+        }
+
+
+        .tier-name {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            color: #ff8c42;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+
+        .tier-subtitle {
+            font-size: 1.2em;
+            color: #9370db;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+
+        .tier ul {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+
+        .tier li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(147, 112, 219, 0.2);
+            font-size: 1.1em;
+            color: #d8d8d8;
+        }
+
+
+        .tier li:last-child {
+            border-bottom: none;
+        }
+
+
+        .tier li::before {
+            content: '◆';
+            color: #9370db;
+            margin-right: 15px;
+            font-size: 0.8em;
+        }
+
+
+        .philosophy {
+            background: rgba(147, 112, 219, 0.05);
+            padding: 80px 0;
+            margin: 80px 0;
+        }
+
+
+        .philosophy-text {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.3em;
+            text-align: center;
+            line-height: 2.2;
+            color: #e0e0e0;
+        }
+
+
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #9370db, #ff8c42);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.3em;
+            letter-spacing: 3px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+
+        .cta-button:hover {
+            background: transparent;
+            border-color: #9370db;
+            color: #9370db;
+            transform: scale(1.05);
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(147, 112, 219, 0.2);
+            color: #999;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+                letter-spacing: 4px;
+            }
+
+
+            .tagline {
+                font-size: 1.1em;
+            }
+
+
+            .hero-text {
+                font-size: 1.2em;
+            }
+
+
+            .section-title {
+                font-size: 2em;
+            }
+
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>MALT ÉLÉVATION</h1>
+            <p class="tagline">Bespoke Lifestyle Curation</p>
+        </div>
+    </header>
+
+
+    <section class="hero">
+        <div class="container">
+            <p class="hero-text">
+                For the discerning individual who understands that true refinement lies not in following trends, but in cultivating a life of intentional elegance. We orchestrate the symphony of your wellbeing—from curated nutrition to sublime self-care—each element meticulously composed to elevate your existence.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Atelier</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🍽</div>
+                    <h3>Culinary Curation</h3>
+                    <p>Bespoke nutritional architecture tailored to your constitution, preferences, and aspirations. Each meal plan is an intimate dialogue between science and sophistication.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Dermal Refinement</h3>
+                    <p>Curated skincare rituals featuring niche formulations that transcend conventional beauty. Your complexion deserves nothing less than perfection.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌹</div>
+                    <h3>Corporeal Elegance</h3>
+                    <p>Holistic body care protocols designed to honor your form. From posture refinement to bespoke wellness regimens that celebrate your silhouette.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Personal Presence</h3>
+                    <p>The art of inhabiting your life with grace. Posture coaching, movement refinement, and the cultivation of an ineffable elegance that announces your arrival.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎭</div>
+                    <h3>Lifestyle Orchestration</h3>
+                    <p>Comprehensive lifestyle management that considers every nuance—from your morning rituals to your evening repose. Excellence in every detail.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌸</div>
+                    <h3>Aromatic Composition</h3>
+                    <p>Olfactory curation that complements your essence. Discover fragrances that resonate with your refined sensibilities and leave an indelible impression.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="philosophy">
+        <div class="container">
+            <p class="philosophy-text">
+                "True luxury is not declared—it is whispered. It resides in the exquisite attention to detail, the unwavering commitment to quality, and the courage to pursue refinement over relevance. We believe in the transformative power of personalized care, where each recommendation is an investment in your most valuable asset: yourself."
+            </p>
+        </div>
+    </section>
+
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Membership Collections</h2>
+            <div class="tiers-container">
+                <div class="tier">
+                    <h3 class="tier-name">ESSENTIALS</h3>
+                    <p class="tier-subtitle">The Foundation of Refinement</p>
+                    <ul>
+                        <li>Personalized nutritional consultation</li>
+                        <li>Monthly meal planning architecture</li>
+                        <li>Curated skincare assessment</li>
+                        <li>Basic wellness guidance</li>
+                        <li>Email support & quarterly check-ins</li>
+                        <li>Access to exclusive resources</li>
+                    </ul>
+                </div>
+                <div class="tier">
+                    <h3 class="tier-name">DISTINCTION</h3>
+                    <p class="tier-subtitle">The Art of Living Well</p>
+                    <ul>
+                        <li>Comprehensive lifestyle assessment</li>
+                        <li>Bi-weekly personalized meal plans</li>
+                        <li>Advanced skincare & body care protocols</li>
+                        <li>Posture & presence coaching</li>
+                        <li>Monthly one-on-one consultations</li>
+                        <li>Priority communication access</li>
+                        <li>Seasonal wardrobe & wellness refresh</li>
+                    </ul>
+                </div>
+                <div class="tier">
+                    <h3 class="tier-name">PRESTIGE</h3>
+                    <p class="tier-subtitle">The Pinnacle of Personal Curation</p>
+                    <ul>
+                        <li>Unlimited personalized consultations</li>
+                        <li>Daily nutritional & wellness orchestration</li>
+                        <li>Bespoke skincare, body care & fragrance curation</li>
+                        <li>Comprehensive posture & movement refinement</li>
+                        <li>24/7 concierge-level support</li>
+                        <li>Exclusive access to niche brands & artisans</li>
+                        <li>Quarterly in-person lifestyle immersions</li>
+                        <li>Personalized travel wellness planning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="cta-section">
+        <div class="container">
+            <a href="mailto:contact@maltelevation.com" class="cta-button">BEGIN YOUR ELEVATION</a>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <p>MALT ÉLÉVATION © 2026 · Where Refinement Meets Intention</p>
+        </div>
+    </footer>
+</body>
+</html>
